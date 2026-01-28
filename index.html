@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ведущий на свадьбу и корпоратив | Максим Макаридин</title>
+<meta name="description" content="Премиальный ведущий свадеб и корпоративов">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <div class="logo">MAKARIDIN.RU</div>
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>Ведущий на свадьбу и корпоратив</h1>
+    <p>Премиальные мероприятия • Москва и РФ</p>
+    <a href="#contact" class="btn">Забронировать дату</a>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2>Премиальный ведущий мероприятий</h2>
+  <p>Интеллигентно, современно, без шаблонов. Атмосфера, о которой говорят гости.</p>
+</section>
+
+<section id="services" class="section cards">
+  <div class="card"><h3>Classic</h3><p>от 90 000 ₽</p></div>
+  <div class="card highlight"><h3>Signature</h3><p>от 120 000 ₽</p></div>
+  <div class="card"><h3>Luxury</h3><p>от 190 000 ₽</p></div>
+</section>
+
+<section id="gallery" class="section">
+  <h2>Фотогалерея</h2>
+  <div class="gallery-grid">
+    <img src="images/1.jpg" onclick="openLightbox(0)">
+    <img src="images/2.jpg" onclick="openLightbox(1)">
+    <img src="images/3.jpg" onclick="openLightbox(2)">
+    <img src="images/4.jpg" onclick="openLightbox(3)">
+    <img src="images/5.jpg" onclick="openLightbox(4)">
+    <img src="images/6.jpg" onclick="openLightbox(5)">
+    <img src="images/7.jpg" onclick="openLightbox(6)">
+    <img src="images/8.jpg" onclick="openLightbox(7)">
+    <img src="images/9.jpg" onclick="openLightbox(8)">
+  </div>
+</section>
+
+<div id="lightbox" class="lightbox">
+  <span class="close" onclick="closeLightbox()">×</span>
+  <span class="nav prev" onclick="changeSlide(-1)">‹</span>
+  <img id="lightbox-img">
+  <span class="nav next" onclick="changeSlide(1)">›</span>
+</div>
+
+<section class="section">
+  <h2>Видео с мероприятий</h2>
+  <div class="video-wrapper">
+    <iframe
+      src="https://rutube.ru/play/embed/1b04d4e6f59be59a7155fdc9a64743cf"
+      frameborder="0"
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+<section id="contact" class="section contact">
+  <h2>Оставить заявку</h2>
+  <p>Я свяжусь с вами и обсужу мероприятие</p>
+
+  <form class="contact-form" action="send.php" method="post">
+    <input type="text" name="name" placeholder="Ваше имя" required>
+    <input type="tel" name="phone" placeholder="Телефон" required>
+    <textarea name="message" placeholder="Дата и формат мероприятия"></textarea>
+
+    <label class="policy">
+      <input type="checkbox" name="policy" required>
+      Я даю согласие на обработку персональных данных
+      в соответствии с <a href="#" target="_blank">152-ФЗ</a>
+    </label>
+
+    <button type="submit">Отправить заявку</button>
+  </form>
+
+  <div class="contact-alt">
+    <a href="tel:+79128188677">📞 Позвонить</a>
+    <a href="https://wa.me/79128188677">💬 WhatsApp</a>
+  </div>
+</section>
+
+<footer>© Максим Макаридин</footer>
+
+<script>
+const images = [
+  "images/1.jpg","images/2.jpg","images/3.jpg",
+  "images/4.jpg","images/5.jpg","images/6.jpg",
+  "images/7.jpg","images/8.jpg","images/9.jpg"
+];
+
+let current = 0;
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+
+function openLightbox(i) {
+  current = i;
+  lightboxImg.src = images[current];
+  lightbox.classList.add("show");
+}
+function closeLightbox() {
+  lightbox.classList.remove("show");
+}
+function changeSlide(step) {
+  current = (current + step + images.length) % images.length;
+  lightboxImg.src = images[current];
+}
+
+document.addEventListener("keydown", e => {
+  if (!lightbox.classList.contains("show")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowRight") changeSlide(1);
+  if (e.key === "ArrowLeft") changeSlide(-1);
+});
+
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('show');
+  });
+},{ threshold: 0.15 });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
